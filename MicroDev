@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroDev | Justin Quebral - Systems Architect</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Light Mode Variables - No Pure White */
+            --bg: #f8fafc; 
+            --hero-bg: #f1f5f9; 
+            --text: #1e293b;
+            --accent: #2563eb;
+            --muted: #64748b;
+            --light: #e2e8f0;
+            --nav-bg: rgba(241, 245, 249, 0.95);
+            --border: #cbd5e1;
+        }
+
+        /* Dark Mode Variables - No Pure White */
+        body.dark-theme {
+            --bg: #0f172a;
+            --hero-bg: #020617;
+            --text: #e2e8f0;
+            --accent: #3b82f6;
+            --muted: #94a3b8;
+            --light: #1e293b;
+            --nav-bg: rgba(2, 6, 23, 0.95);
+            --border: #334155;
+        }
+
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: background-color 0.4s, color 0.4s; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+        /* --- Navigation --- */
+        nav {
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.5px; text-transform: uppercase; }
+        .logo span { color: var(--accent); }
+        
+        .nav-right { display: flex; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text); margin-left: 35px; font-weight: 600; font-size: 0.85rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        .theme-toggle {
+            background: var(--light);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            height: 100vh;
+            align-items: center;
+            padding: 0 6%;
+            padding-top: 80px;
+            background-color: var(--hero-bg);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content { flex: 1.2; z-index: 2; }
+        .hero-tag { text-transform: uppercase; letter-spacing: 4px; font-size: 0.75rem; color: var(--accent); margin-bottom: 20px; display: block; font-weight: 700; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1.1; margin-bottom: 30px; }
+        .hero p { font-size: 1.2rem; color: var(--muted); margin-bottom: 50px; max-width: 550px; }
+        
+        .hero-visual {
+            flex: 0.8;
+            height: 65vh;
+            background: #e2e8f0 url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000') center/cover;
+            border-radius: 4px;
+            box-shadow: 30px -30px 0px var(--accent);
+            z-index: 1;
+        }
+
+        /* --- Project Timeline Section --- */
+        .work { padding: 120px 6%; background: var(--bg); }
+        .section-header { margin-bottom: 60px; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 3rem; }
+
+        .project-tabs { display: flex; gap: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+        .tab-btn { padding: 15px 0; background: none; border: none; font-weight: 700; font-size: 1rem; cursor: pointer; color: var(--muted); position: relative; white-space: nowrap; }
+        .tab-btn.active { color: var(--text); }
+        .tab-btn.active::after { content: ""; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: var(--accent); }
+
+        .project-info { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 80px; align-items: start; }
+        .project-details h3 { font-size: 2rem; margin-bottom: 10px; }
+        .proj-date { color: var(--accent); font-weight: 700; font-size: 0.9rem; margin-bottom: 25px; display: block; text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* Consistent Bold Class - No spacing break */
+        .tech-bold { font-weight: 700; color: var(--text); display: inline; }
+
+        .project-details ul { list-style: none; }
+        .project-details li { margin-bottom: 12px; font-weight: 500; display: flex; align-items: center; }
+        .project-details li::before { content: "→"; color: var(--accent); font-size: 1.2rem; margin-right: 15px; font-weight: 800; }
+
+        /* --- Capabilities Grid --- */
+        .stack { padding: 100px 6%; background: var(--hero-bg); color: var(--text); }
+        .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-top: 60px; }
+        .stack-item { border-left: 2px solid var(--accent); padding-left: 25px; }
+        .stack-item h5 { color: var(--accent); letter-spacing: 2px; text-transform: uppercase; font-size: 0.75rem; margin-bottom: 15px; }
+        .stack-item p { font-weight: 600; font-size: 1.1rem; line-height: 1.6; }
+
+        /* --- Footer --- */
+        footer { padding: 100px 6%; text-align: center; border-top: 1px solid var(--border); background-color: var(--hero-bg); }
+        .btn-cta { background: var(--text); color: var(--bg); padding: 20px 50px; text-decoration: none; font-weight: 700; display: inline-block; border-radius: 4px; transition: 0.3s; border: none; cursor: pointer; }
+        .btn-cta:hover { background: var(--accent); color: white; transform: translateY(-3px); }
+
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; text-align: center; height: auto; padding-top: 150px; padding-bottom: 50px; }
+            .hero-visual { width: 90%; height: 300px; margin-top: 50px; box-shadow: none; }
+            .project-info { grid-template-columns: 1fr; gap: 40px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Micro<span>Dev</span></div>
+        <div class="nav-right">
+            <div class="nav-links">
+                <a href="#work">Work Timeline</a>
+                <a href="#capabilities">Architecture</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <span id="toggleIcon">🌙</span> <span id="toggleText">Dark Mode</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">Enterprise System Solutions</span>
+            <h1>Architecture built for scale.</h1>
+            <p>10+ years of full-stack expertise specializing in .NET (C#) environments, <span class="tech-bold">SQL Database</span> optimization, and modern frontend frameworks.</p>
+            <a href="#work" class="btn-cta">View Case Studies</a>
+        </div>
+        <div class="hero-visual"></div>
+    </header>
+
+    <section class="work" id="work">
+        <div class="section-header">
+            <span class="hero-tag">Professional History</span>
+            <h2>Project Timeline</h2>
+        </div>
+
+        <div class="project-tabs">
+            <button class="tab-btn active" onclick="showProj('pse')">PSE</button>
+            <button class="tab-btn" onclick="showProj('rcbc')">RCBC</button>
+            <button class="tab-btn" onclick="showProj('metro')">METROBANK</button>
+            <button class="tab-btn" onclick="showProj('coke')">COCA-COLA</button>
+        </div>
+
+        <div id="project-display" class="project-info">
+            <div class="project-details">
+                <h3 id="p-title">PSE Trading Platform</h3>
+                <span id="p-date" class="proj-date">July 2025 – Dec 2025</span>
+                <p id="p-desc" style="margin-bottom: 30px; color: var(--muted);">Engineered the backend for a real-market trading simulation platform for the Philippine Stock Exchange.</p>
+                <ul id="p-list">
+                    <li>Architecture: CQRS Pattern & Repository Pattern</li>
+                    <li>Database: Integrated MongoDB with SQL Workbench</li>
+                    <li>Environment: Azure Cloud Services & Agile (Scrum).</li>
+                </ul>
+            </div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 40px; opacity: 0.6;">
+                "Merging transactional SQL precision with high-velocity NoSQL architecture to power low-latency financial simulations."
+            </div>
+        </div>
+    </section>
+
+    <section class="stack" id="capabilities">
+        <span class="hero-tag">Technical Ecosystem</span>
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 40px;">Core Capabilities</h2>
+        
+        <div class="stack-grid">
+            <div class="stack-item">
+                <h5>Data Systems</h5>
+                <p>Integrated <span class="tech-bold">SQL Server</span> and <span class="tech-bold">MongoDB</span></p>
+                <p style="font-size: 0.85rem; color: var(--muted); margin-top: 10px; font-weight: 400;">Expertise in complex <span class="tech-bold">SQL optimization</span>.</p>
+            </div>
+            <div class="stack-item">
+                <h5>Architecture</h5>
+                <p>.NET Core / C#<br><span class="tech-bold">Repository Pattern</span><br>CQRS & Microservices</p>
+            </div>
+            <div class="stack-item">
+                <h5>Frontends</h5>
+                <p><span class="tech-bold">Angular & React</span><br>TypeScript / JS / JQuery / CSS3</p>
+            </div>
+            <div class="stack-item">
+                <h5>Cloud & Ops</h5>
+                <p>Azure DevOps / Git<br>CI/CD Pipelines</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-logo">Micro<span>Dev</span></div>
+        <p style="margin-bottom: 40px; color: var(--muted);">Justin Allen R. Quebral | Lead Systems Architect</p>
+        <button class="btn-cta" onclick="window.location.href='mailto:justinallen.quebral@gmail.com'">Email for Consultation</button>
+        <p style="margin-top: 50px; font-size: 0.8rem; color: var(--muted);">+63 929 761 9215 | Manila, Philippines</p>
+    </footer>
+
+    <script>
+        // Dark Mode Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const icon = document.getElementById('toggleIcon');
+        const text = document.getElementById('toggleText');
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            const isDark = body.classList.contains('dark-theme');
+            icon.innerText = isDark ? '☀️' : '🌙';
+            text.innerText = isDark ? 'Light Mode' : 'Dark Mode';
+        });
+
+        // Project Content Data
+        const data = {
+            pse: {
+                title: "PSE Trading Platform",
+                date: "July 2025 – Dec 2025",
+                desc: "Engineered the API for a mobile-responsive trading simulation platform for the Philippine Stock Exchange.",
+                list: [
+                    "Implemented CQRS & Repository Patterns for high-speed data flow.",
+                    "Database: Integrated MongoDB with SQL Workbench",
+                    "Strict version control using Git and Azure DevOps."
+                ]
+            },
+            rcbc: {
+                title: "RCBC Banking",
+                date: "July 2023 – July 2025",
+                desc: "Deployed scalable microservices and responsive frontends for core banking operations.",
+                list: [
+                    "Microservices architecture using .NET Core.",
+                    "Frontend: Built with Angular for responsive UI.",
+                    "Optimized SQL queries for large-scale performance."
+                ]
+            },
+            metro: {
+                title: "Metrobank",
+                date: "June 2020 – April 2022",
+                desc: "Migrated legacy modules to modern C# architecture and optimized system security.",
+                list: [
+                    "Legacy module migration using Repository Pattern.",
+                    "UI/UX enhancement using modern frameworks.",
+                    "Maintained SQL Server integrity with Stored Procedures."
+                ]
+            },
+            coke: {
+                title: "Coca-Cola",
+                date: "June 2018 – 2020",
+                desc: "Led development of reporting systems and real-time monitoring dashboards.",
+                list: [
+                    "Improved report speed by 40% via SQL optimization.",
+                    "Built real-time dashboards using Angular.",
+                    "Managed feature development for SSRS and .NET systems."
+                ]
+            }
+        };
+
+        function showProj(id) {
+            const p = data[id];
+            document.getElementById('p-title').innerText = p.title;
+            document.getElementById('p-date').innerText = p.date;
+            document.getElementById('p-desc').innerHTML = p.desc;
+            
+            const list = document.getElementById('p-list');
+            list.innerHTML = "";
+            p.list.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = item;
+                list.appendChild(li);
+            });
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText.toLowerCase().includes(id) || (id === 'coke' && btn.innerText === 'COCA-COLA')) btn.classList.add('active');
+            });
+        }
+    </script>
+</body>
+</html>
